@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kawasaki KX500 — Легенда мотокросу</title>
+  <style>
+    :root{
+      --bg:#f7f8fa;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0a84ff;
+      --shadow: 0 12px 40px rgba(15,23,42,0.08);
+      --radius:18px;
+      --maxw:1300px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;background:var(--bg);color:#0f172a;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .container{max-width:var(--maxw);margin:36px auto;padding:0 28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:rgba(255,255,255,0.6);backdrop-filter:blur(6px);border-radius:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .title{font-weight:700;font-size:18px}
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .lang-switch{display:flex;gap:8px}
+    .lang-switch button{border:0;background:transparent;padding:8px 10px;border-radius:10px;font-weight:700;cursor:pointer}
+    .lang-switch button.active{background:var(--accent);color:white}
+
+    .hero{display:grid;grid-template-columns:1fr 440px;gap:28px;align-items:start;margin-top:22px}
+    .hero-left{padding:18px}
+    .kicker{color:var(--accent);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+    h1{font-size:44px;margin:12px 0}
+    .lead{color:var(--muted);font-size:16px;margin:0 0 18px}
+    .actions{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:800;border:1px solid rgba(15,23,42,0.06)}
+    .btn.primary{background:var(--accent);color:white;border:0;box-shadow:0 8px 20px rgba(10,132,255,0.12)}
+
+    .product-card{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+    .hero-image{width:100%;height:320px;border-radius:12px;background-size:cover;background-position:center}
+    .thumb-row{display:flex;gap:10px;margin-top:10px}
+    .thumb{flex:1;height:64px;border-radius:10px;background-size:cover;background-position:center;cursor:pointer;border:2px solid transparent}
+    .thumb.active{border-color:var(--accent)}
+
+    .specs{margin-top:18px;background:transparent;border-radius:12px}
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+    th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #f1f1f1}
+    th{width:260px;color:var(--muted);font-weight:700}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:12px}
+
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px;padding-bottom:40px}
+
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .hero-left{order:2}
+      .product-card{order:1}
+    }
+    @media (max-width:640px){
+      h1{font-size:30px}
+      .hero-image{height:220px}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden><rect width="24" height="24" rx="6" fill="#0f172a"></rect></svg>
+        <div>
+          <div class="title">Kawasaki KX500</div>
+          <div class="muted" style="font-size:13px">1987 — Classic</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:18px">
+        <nav class="nav">
+          <a href="#gallery" data-i18n="menu.gallery">Галерея</a>
+          <a href="#specs" data-i18n="menu.specs">Характеристики</a>
+        </nav>
+
+        <div class="lang-switch" role="tablist">
+          <button id="btn-uk" onclick="setLang('uk')">UA</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="kicker" data-i18n="kicker">Новинка</div>
+          <h1 data-i18n="title">Kawasaki KX500 — чиста сила та контроль</h1>
+          <p class="lead" data-i18n="lead">KX500 — легенда ендуро та мотокросу: потужний 2‑тактний двигун, збалансована рама та геометрія, що дає перевагу на трасі й у складному рельєфі.</p>
+
+          <div class="actions">
+            <a class="btn primary" href="#specs" data-i18n="btn.specs">Технічні характеристики</a>
+            <a class="btn" href="#gallery" data-i18n="btn.gallery">Галерея</a>
+          </div>
+
+          <div class="specs" style="margin-top:18px">
+            <table>
+              <tr><th data-i18n="spec.engine">Тип двигуна</th><td data-i18n="spec.engine_val">одноциліндровий, 2‑такт, рідинне охолодження</td></tr>
+              <tr><th data-i18n="spec.capacity">Об'єм</th><td data-i18n="spec.capacity_val">499 см³</td></tr>
+              <tr><th data-i18n="spec.power">Потужність</th><td data-i18n="spec.power_val">≈ 65 HP (орієнт.)</td></tr>
+              <tr><th data-i18n="spec.transmission">Трансмісія</th><td data-i18n="spec.transmission_val">5‑ступенева, ланцюгова</td></tr>
+              <tr><th data-i18n="spec.weight">Сухий вага</th><td data-i18n="spec.weight_val">≈ 100 кг</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <aside class="product-card">
+          <div id="heroImage" class="hero-image" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kawasaki_KX_500.jpg/1024px-Kawasaki_KX_500.jpg')" aria-label="Kawasaki KX500 main image"></div>
+          <div class="thumb-row">
+            <div class="thumb active" data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kawasaki_KX_500.jpg/1024px-Kawasaki_KX_500.jpg" onclick="changeHero(this)" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kawasaki_KX_500.jpg/1024px-Kawasaki_KX_500.jpg')" title="Photo 1"></div>
+            <div class="thumb" data-src="https://www.motorcyclespecs.co.za/Classic/kawasaki-Kx500-87-01.jpg" onclick="changeHero(this)" style="background-image:url('https://www.motorcyclespecs.co.za/Classic/kawasaki-Kx500-87-01.jpg')" title="Photo 2"></div>
+            <div class="thumb" data-src="https://images.unsplash.com/photo-1694714608564-348e822a4068?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" onclick="changeHero(this)" style="background-image:url('https://images.unsplash.com/photo-1694714608564-348e822a4068?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000')" title="Photo 3"></div>
+            <div class="thumb" data-src="https://images.unsplash.com/photo-1685478565991-553bd07e03b0?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" onclick="changeHero(this)" style="background-image:url('https://images.unsplash.com/photo-1685478565991-553bd07e03b0?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000')" title="Photo 4"></div>
+            <div class="thumb" data-src="https://images.unsplash.com/photo-1701567106948-7a452fda561c?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" onclick="changeHero(this)" style="background-image:url('https://images.unsplash.com/photo-1701567106948-7a452fda561c?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000')" title="Photo 5"></div>
+            <div class="thumb" data-src="https://images.unsplash.com/photo-1648221241223-532f53e92c23?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" onclick="changeHero(this)" style="background-image:url('https://images.unsplash.com/photo-1648221241223-532f53e92c23?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000')" title="Photo 6"></div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:12px;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:12px;color:var(--muted)" data-i18n="model_label">Модель</div>
+              <div style="font-weight:800;font-size:18px">KX 500</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)" data-i18n="price_label">Ціна (орієнт.)</div>
+              <div style="font-weight:800;font-size:18px">$9,999</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="gallery" style="margin-top:26px">
+        <h2 data-i18n="gallery_title">Галерея</h2>
+        <p style="color:var(--muted);margin-top:6px" data-i18n="gallery_sub">Комбінація реальних фото та зображень у дії.</p>
+
+        <div class="gallery">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kawasaki_KX_500.jpg/1024px-Kawasaki_KX_500.jpg" alt="KX500 photo 1">
+          <img src="https://www.motorcyclespecs.co.za/Classic/kawasaki-Kx500-87-01.jpg" alt="KX500 photo 2">
+          <img src="https://images.unsplash.com/photo-1694714608564-348e822a4068?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" alt="KX500 photo 3">
+          <img src="https://images.unsplash.com/photo-1685478565991-553bd07e03b0?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" alt="KX500 photo 4">
+          <img src="https://images.unsplash.com/photo-1701567106948-7a452fda561c?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" alt="KX500 photo 5">
+          <img src="https://images.unsplash.com/photo-1648221241223-532f53e92c23?fm=jpg&ixlib=rb-4.1.0&q=60&w=3000" alt="KX500 photo 6">
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div data-i18n="footer">© Kawasaki KX500 — сторінка. Створено для демонстрації.</div>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {uk:{menu:{gallery:'Галерея', specs:'Характеристики'}, kicker:'Новинка', title:'Kawasaki KX500 — чиста сила та контроль', lead:'KX500 — легенда ендуро та мотокросу: потужний 2‑тактний двигун, збалансована рама та геометрія, що дає перевагу на трасі й у складному рельєфі.', 'btn.specs':'Технічні характеристики','btn.gallery':'Галерея', model_label:'Модель', price_label:'Ціна (орієнт.)', gallery_title:'Галерея', gallery_sub:'Комбінація реальних фото та зображень у дії.', specs_title:'Технічні характеристики (1987)','specs.engine':'Двигун','specs.engine_val':'Одноциліндровий, 2‑такт, рідинне охолодження','specs.capacity':"Об'єм",'specs.capacity_val':'499 см³','specs.power':'Потужність','specs.power_val':'≈ 65 HP (орієнт.)','specs.torque':'Крутний момент','specs.torque_val':'≈ 65 Nm (орієнт.)','specs.trans':'Карбюратор / Трансмісія','specs.trans_val':'Keihin flat‑slide / 5‑ступенева','specs.weight':'Сухий вага','specs.weight_val':'≈ 100 кг','specs.fuel':'Бак','specs.fuel_val':'≈ 9 л','specs.susp':'Ход підвіски','specs.susp_val':'Передня/задня: ~300–330 мм', footer:'© Kawasaki KX500 — сторінка. Створено для демонстрації.'}, en:{menu:{gallery:'Gallery', specs:'Specifications'}, kicker:'New', title:'Kawasaki KX500 — the legend of 2‑stroke power', lead:'The KX500 is a legendary 500cc motocross machine: a powerful 2‑stroke single with a balanced chassis and geometry that dominated tracks and off‑road racing.', 'btn.specs':'Specifications','btn.gallery':'Gallery', model_label:'Model', price_label:'Price (est.)', gallery_title:'Gallery', gallery_sub:'A mix of original photos and action shots.', specs_title:'Technical specifications (1987)','specs.engine':'Engine','specs.engine_val':'Single‑cylinder, 2‑stroke, liquid‑cooled','specs.capacity':'Displacement','specs.capacity_val':'499 cm³','specs.power':'Power','specs.power_val':'≈ 65 HP (est.)','specs.torque':'Torque','specs.torque_val':'≈ 65 Nm (est.)','specs.trans':'Carburetor / Transmission','specs.trans_val':'Keihin flat‑slide / 5‑speed','specs.weight':'Dry weight','specs.weight_val':'≈ 100 kg','specs.fuel':'Fuel tank','specs.fuel_val':'≈ 9 L','specs.susp':'Suspension travel','specs.susp_val':'Front/rear: ~300–330 mm', footer:'© Kawasaki KX500 — demo page.'}};
+
+    function applyTranslations(lang){
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        const parts = key.split('.');
+        let value = translations[lang];
+        for(const p of parts){ if(value) value = value[p]; }
+        if(value) el.textContent = value;
+      });
+      document.getElementById('btn-uk').classList.toggle('active', lang==='uk');
+      document.getElementById('btn-en').classList.toggle('active', lang==='en');
+      document.documentElement.lang = (lang==='en') ? 'en' : 'uk';
+      localStorage.setItem('lang', lang);
+    }
+
+    function setLang(lang){ applyTranslations(lang); }
+    window.addEventListener('DOMContentLoaded',()=>{const lang=localStorage.getItem('lang')||'uk';applyTranslations(lang);})
+
+    function changeHero(el){
+      document.getElementById('heroImage').style.backgroundImage = `url('${el.dataset.src}')`;
+      document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
